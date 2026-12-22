@@ -27,6 +27,9 @@
   var ESTRUTURA_ALAS = dica('A <strong>Ala Esquerda</strong> reúne os filtros 01 a 08 e a <strong>Ala Direita</strong> os filtros 09 a 16. ' +
     'Cada filtro tem 5 atuadores: Entrada, Descarga, Soprador, Lavagem e Filtrada.');
 
+  var NOVIDADE_ATUALIZAR = info('Quando sair versão nova do app, aparece o botão amarelo <strong>&#8635; Atualizar</strong> no alto da tela. ' +
+    'Toque nele para ver as novidades na hora. Se não tocar, a versão nova entra sozinha quando você sair do app.');
+
   function passoConclusao(ondeEncontrar) {
     return {
       icone: '&#127881;',
@@ -54,7 +57,8 @@
           titulo: 'Boas-vindas',
           html: '<p>Este é o aplicativo <strong>CSM SUL - ATUADORES ELÉTRICOS</strong>, usado pela operação da ETA Pirapama.</p>' +
             '<p>Com ele você acompanha os atuadores dos 16 filtros e pede manutenção em poucos toques.</p>' +
-            dica('Use os botões <strong>Próximo</strong> e <strong>Anterior</strong> para navegar. O <strong>X</strong> fecha o guia a qualquer momento.')
+            dica('Use os botões <strong>Próximo</strong> e <strong>Anterior</strong> para navegar. O <strong>X</strong> fecha o guia a qualquer momento.') +
+            NOVIDADE_ATUALIZAR
         },
         {
           icone: '&#128273;',
@@ -145,7 +149,8 @@
           titulo: 'Boas-vindas',
           html: '<p>Este é o sistema <strong>Gestão de Atuadores - ETA Pirapama</strong>, usado pela equipe de manutenção.</p>' +
             '<p>Aqui ficam o cadastro dos atuadores, as ordens de serviço, as pendências, o almoxarifado e o catálogo de peças.</p>' +
-            dica('Use os botões <strong>Próximo</strong> e <strong>Anterior</strong> para navegar. O <strong>X</strong> fecha o guia a qualquer momento.')
+            dica('Use os botões <strong>Próximo</strong> e <strong>Anterior</strong> para navegar. O <strong>X</strong> fecha o guia a qualquer momento.') +
+            NOVIDADE_ATUALIZAR
         },
         {
           icone: '&#128273;',
@@ -293,7 +298,8 @@
           titulo: 'Boas-vindas',
           html: '<p>Esta é a <strong>Visão Operador</strong>, o módulo de consulta dos atuadores da ETA Pirapama.</p>' +
             '<p>Aqui você consulta equipamentos, acompanha pendências e pede manutenção.</p>' +
-            dica('Use os botões <strong>Próximo</strong> e <strong>Anterior</strong> para navegar. O <strong>X</strong> fecha o guia a qualquer momento.')
+            dica('Use os botões <strong>Próximo</strong> e <strong>Anterior</strong> para navegar. O <strong>X</strong> fecha o guia a qualquer momento.') +
+            NOVIDADE_ATUALIZAR
         },
         {
           icone: '&#128273;',
