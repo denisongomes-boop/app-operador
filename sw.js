@@ -1,9 +1,9 @@
-const CACHE_NAME = 'eta-operador-v3.5';
+const CACHE_NAME = 'eta-operador-v3.6';
 const ASSETS = [
   './',
   './index.html',
-  './js/guia-tutorial.js?v=2',
-  './js/atualizacao.js?v=1',
+  './js/guia-tutorial.js?v=3',
+  './js/atualizacao.js?v=2',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -16,7 +16,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
-  self.skipWaiting();
+  // Não troca sozinho: espera o toque no botão Atualizar ou a saída do app (js/atualizacao.js).
 });
 
 self.addEventListener('activate', (e) => {
@@ -26,6 +26,12 @@ self.addEventListener('activate', (e) => {
     )
   );
   self.clients.claim();
+});
+
+// Botão Atualizar: entra a versão nova agora. O app também pergunta qual versão está em uso.
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (e.data && e.data.type === 'VERSAO' && e.ports && e.ports[0]) e.ports[0].postMessage(CACHE_NAME);
 });
 
 self.addEventListener('fetch', (e) => {
